@@ -2,72 +2,187 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My 21st Birthday Countdown</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Countdown + Quiz</title>
 
   <style>
     body {
       margin: 0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
+      padding: 20px;
       font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #111827, #1f2937);
       color: white;
-      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
       text-align: center;
     }
 
     h1 {
-      font-size: 3rem;
-      margin-bottom: 20px;
+      margin-top: 20px;
+      font-size: 2.5rem;
     }
 
-    #countdown {
-      font-size: 2rem;
+    .countdown {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 40px 0;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.08);
       padding: 20px;
-      background: rgba(0, 0, 0, 0.4);
       border-radius: 15px;
-      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      min-width: 100px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .number {
+      font-size: 3rem;
+      font-weight: bold;
     }
 
     .label {
-      font-size: 1rem;
-      opacity: 0.8;
       margin-top: 10px;
+      color: #d1d5db;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .quiz-container {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(255,255,255,0.08);
+      padding: 25px;
+      border-radius: 15px;
+      text-align: left;
+    }
+
+    .question {
+      margin-bottom: 25px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      text-align: center;
     }
   </style>
 </head>
-
 <body>
-  <h1>🎉 My 21st Birthday 🎉</h1>
-  <div id="countdown">Loading...</div>
-  <div class="label">Countdown to September 19, 2026</div>
+
+  <h1>Countdown to September 19, 2026</h1>
+
+  <div class="countdown">
+    <div class="box">
+      <div id="days" class="number">0</div>
+      <div class="label">Days</div>
+    </div>
+
+    <div class="box">
+      <div id="hours" class="number">0</div>
+      <div class="label">Hours</div>
+    </div>
+
+    <div class="box">
+      <div id="minutes" class="number">0</div>
+      <div class="label">Minutes</div>
+    </div>
+
+    <div class="box">
+      <div id="seconds" class="number">0</div>
+      <div class="label">Seconds</div>
+    </div>
+  </div>
+
+  <div class="quiz-container">
+    <h2>How Well Do You Know Me?</h2>
+
+    <div class="question">
+      <p>1. What game series do I rebuild teams in?</p>
+      <label><input type="radio" name="q1" value="correct"> EA FC</label><br>
+      <label><input type="radio" name="q1" value="wrong"> NBA 2K</label><br>
+      <label><input type="radio" name="q1" value="wrong"> Madden</label>
+    </div>
+
+    <div class="question">
+      <p>2. Which club did I rebuild recently?</p>
+      <label><input type="radio" name="q2" value="wrong"> Barcelona</label><br>
+      <label><input type="radio" name="q2" value="correct"> Real Madrid</label><br>
+      <label><input type="radio" name="q2" value="wrong"> Arsenal</label>
+    </div>
+
+    <div class="question">
+      <p>3. What kind of products have I asked discount codes for?</p>
+      <label><input type="radio" name="q3" value="wrong"> Gaming PCs</label><br>
+      <label><input type="radio" name="q3" value="correct"> Fashion & Fragrances</label><br>
+      <label><input type="radio" name="q3" value="wrong"> Sports Tickets</label>
+    </div>
+
+    <button onclick="checkQuiz()">Submit Quiz</button>
+
+    <div id="result"></div>
+  </div>
 
   <script>
+    // Countdown Timer
     const targetDate = new Date("September 19, 2026 00:00:00").getTime();
 
     function updateCountdown() {
       const now = new Date().getTime();
       const distance = targetDate - now;
 
-      if (distance < 0) {
-        document.getElementById("countdown").innerHTML = "🎂 It's my birthday! 🎂";
-        return;
-      }
-
       const days = Math.floor(distance / (1000 * 60 * 60 * 24));
       const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
       const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-      document.getElementById("countdown").innerHTML =
-        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+
+      if (distance < 0) {
+        clearInterval(timer);
+        document.querySelector(".countdown").innerHTML =
+          "<h2>The countdown is over!</h2>";
+      }
     }
 
-    setInterval(updateCountdown, 1000);
     updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+
+    // Quiz Checker
+    function checkQuiz() {
+      let score = 0;
+
+      const answers = document.querySelectorAll('input[type="radio"]:checked');
+
+      answers.forEach(answer => {
+        if (answer.value === "correct") {
+          score++;
+        }
+      });
+
+      document.getElementById("result").innerHTML =
+        `You got ${score}/3 correct!`;
+    }
   </script>
+
 </body>
 </html>
