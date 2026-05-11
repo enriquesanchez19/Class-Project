@@ -1,1 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown Clock</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #111;
+      color: #fff;
+      margin-top: 15%;
+    }
+    h1 {
+      font-size: 2em;
+    }
+    #timer {
+      font-size: 2.5em;
+      margin-top: 20px;
+      color: #00ffcc;
+    }
+  </style>
+</head>
+<body>
 
+  <h1>Time Since September 19, 2016</h1>
+  <div id="timer"></div>
+
+  <script>
+    function updateTimer() {
+      const targetDate = new Date("September 19, 2016 00:00:00").getTime();
+      const now = new Date().getTime();
+
+      let diff = now - targetDate;
+
+      const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
+      diff -= years * 1000 * 60 * 60 * 24 * 365;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff -= days * 1000 * 60 * 60 * 24;
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff -= hours * 1000 * 60 * 60;
+
+      const minutes = Math.floor(diff / (1000 * 60));
+      diff -= minutes * 1000 * 60;
+
+      const seconds = Math.floor(diff / 1000);
+
+      document.getElementById("timer").innerHTML =
+        `${years} years ${days} days ${hours} hours ${minutes} minutes ${seconds} seconds`;
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+  </script>
+
+</body>
+</html>
