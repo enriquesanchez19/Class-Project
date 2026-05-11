@@ -1,59 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Countdown Clock</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My 21st Birthday Countdown</title>
+
   <style>
     body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
       font-family: Arial, sans-serif;
+      color: white;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
       text-align: center;
-      background: #111;
-      color: #fff;
-      margin-top: 15%;
     }
+
     h1 {
-      font-size: 2em;
+      font-size: 3rem;
+      margin-bottom: 20px;
     }
-    #timer {
-      font-size: 2.5em;
-      margin-top: 20px;
-      color: #00ffcc;
+
+    #countdown {
+      font-size: 2rem;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .label {
+      font-size: 1rem;
+      opacity: 0.8;
+      margin-top: 10px;
     }
   </style>
 </head>
-<body>
 
-  <h1>Time Since September 19, 2016</h1>
-  <div id="timer"></div>
+<body>
+  <h1>🎉 My 21st Birthday 🎉</h1>
+  <div id="countdown">Loading...</div>
+  <div class="label">Countdown to September 19, 2026</div>
 
   <script>
-    function updateTimer() {
-      const targetDate = new Date("September 19, 2016 00:00:00").getTime();
+    const targetDate = new Date("September 19, 2026 00:00:00").getTime();
+
+    function updateCountdown() {
       const now = new Date().getTime();
+      const distance = targetDate - now;
 
-      let diff = now - targetDate;
+      if (distance < 0) {
+        document.getElementById("countdown").innerHTML = "🎂 It's my birthday! 🎂";
+        return;
+      }
 
-      const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
-      diff -= years * 1000 * 60 * 60 * 24 * 365;
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      diff -= days * 1000 * 60 * 60 * 24;
-
-      const hours = Math.floor(diff / (1000 * 60 * 60));
-      diff -= hours * 1000 * 60 * 60;
-
-      const minutes = Math.floor(diff / (1000 * 60));
-      diff -= minutes * 1000 * 60;
-
-      const seconds = Math.floor(diff / 1000);
-
-      document.getElementById("timer").innerHTML =
-        `${years} years ${days} days ${hours} hours ${minutes} minutes ${seconds} seconds`;
+      document.getElementById("countdown").innerHTML =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
     }
 
-    setInterval(updateTimer, 1000);
-    updateTimer();
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
   </script>
-
 </body>
 </html>
